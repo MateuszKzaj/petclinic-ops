@@ -29,14 +29,15 @@ pipeline {
                     git url: 'https://github.com/spring-projects/spring-petclinic.git', branch: 'main'
                 }
             }
+        }  
         stage('Environment') {
-    steps {
-        script {
-            runCommand('java -version')
-            runCommand('docker version')
-        }
-    }
-}    
+            steps {
+                script {
+                    runCommand('java -version')
+                    runCommand('docker version')
+                    }
+                }
+            }    
         }
     }
 }
